@@ -4,11 +4,14 @@ Este diretório contém o contrato arquitetural da infraestrutura.
 
 ## Estado atual
 
-Os módulos são contratos de interfaces. Eles ainda não criam recursos de cloud:
-o provedor AWS, Azure ou GCP deve ser escolhido antes da implementação concreta.
+AWS é o provedor cloud padrão. Os módulos continuam separados por responsabilidade,
+mas os ambientes estão preparados para configurar o provider AWS.
 
-Isso permite validar a organização, as dependências entre módulos e os ambientes
-sem introduzir uma opção de provedor prematura.
+Os módulos ainda são contratos de interfaces e não criam todos os recursos AWS.
+A implementação concreta de cada contrato deve ser adicionada em
+`infrastructure/providers/aws/`.
+
+Azure e GCP permanecem referências alternativas, não ambientes ativos.
 
 ## Estrutura
 

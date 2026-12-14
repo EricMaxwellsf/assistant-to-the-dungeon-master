@@ -9,7 +9,18 @@ variable "environment" {
 }
 
 variable "region" {
-  type = string
+  type    = string
+  default = "us-east-1"
+}
+
+variable "aws_region" {
+  type    = string
+  default = "us-east-1"
+}
+
+variable "aws_profile" {
+  type    = string
+  default = ""
 }
 
 variable "postgres_instance_class" {

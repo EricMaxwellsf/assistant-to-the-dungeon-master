@@ -2,7 +2,7 @@
 
 ## ADR 001: Neo4j como banco vetorial e grafo
 
-Status: Proposto.
+Status: Aceito.
 
 Contexto:
 
@@ -38,18 +38,18 @@ Alternativas consideradas:
 
 ## ADR 002: Terraform como contrato de infraestrutura
 
-Status: Proposto.
+Status: Aceito.
 
 Contexto:
 
-A solução precisa ser reproduzível em desenvolvimento e em uma cloud, mas AWS,
-Azure e GCP ainda não foram escolhidos.
+A solução precisa ser reproduzível em desenvolvimento e em cloud. AWS foi
+selecionada como provedor padrão.
 
 Decisão:
 
-Usar Terraform com módulos agnósticos ao provedor e ambientes separados. Os
-módulos começam como contratos de interface. Cada cloud implementa o contrato
-depois em `infrastructure/providers/<cloud>`.
+Usar Terraform com módulos agnósticos ao provedor e ambientes separados. AWS
+implementa o contrato por padrão em `infrastructure/providers/aws/`. Azure e
+GCP permanecem alternativas opcionais.
 
 Consequências positivas:
 
@@ -62,5 +62,44 @@ Consequências positivas:
 Consequências negativas:
 
 - os módulos ainda não são provisionáveis;
-- um provider específico adiciona uma etapa de implementação;
+- AWS é acoplada ao ambiente padrão até uma implementação alternativa ser criada;
 - recursos gerenciados diferem em licenciamento, HA e operação.
+
+## ADR 003: AWS como provider cloud padrão
+
+Status: Aceito.
+
+Contexto:
+
+O projeto precisa de uma decisão inicial para reduzir ambiguidades em rede,
+Kubernetes, banco, storage, secrets e observabilidade.
+
+Decisão:
+
+Usar AWS como default:
+
+- Amazon EKS;
+- Amazon RDS for PostgreSQL;
+- Neo4j standalone no EKS ou EC2 dedicado;
+- ElastiCache for Redis OSS;
+- Ollama em EC2 ou node group EKS com GPU;
+- Amazon S3;
+- AWS Secrets Manager;
+- Route 53 e ACM;
+- CloudWatch, Prometheus e Grafana;
+- S3 para state Terraform.
+
+Consequências positivas:
+
+- a equipe tem uma plataforma concreta para implementar;
+- nomes, IAM e endpoints deixam de ser abstratos;
+- o MVP local continua igual;
+- os testes de infraestrutura podem seguir um único padrão;
+- a implementação futura em Azure ou GCP exige isolamento por provider.
+
+Consequências negativas:
+
+- aumenta o acoplamento aos nomes e interfaces AWS;
+- IRSA, RDS, EKS, ElastiCache e ALB têm custos próprios;
+- credenciais e contas AWS são necessárias para executar plans reais;
+- testes locais não devem provisionar recursos AWS automaticamente.

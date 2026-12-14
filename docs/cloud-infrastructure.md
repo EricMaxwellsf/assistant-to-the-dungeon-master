@@ -2,9 +2,11 @@
 
 ## Objetivo
 
-Padronizar o provisionamento da plataforma sem acoplar a arquitetura a um único
-provedor. Os módulos Terraform definem responsabilidades e contratos; um
-provedor AWS, Azure ou GCP implementa esses contratos em um ambiente posterior.
+Padronizar o provisionamento da plataforma usando AWS como provedor padrão.
+Os módulos Terraform definem responsabilidades e contratos; a implementação
+AWS os concretiza em `infrastructure/providers/aws/`.
+
+Azure e GCP permanecem documentados como alternativas futuras.
 
 ```mermaid
 flowchart TD
@@ -56,9 +58,9 @@ infrastructure/
     └── gcp/
 ```
 
-Os diretórios `providers/` são reservados às implementações específicas de cloud.
-Nenhum recurso externo deve ser criado enquanto o módulo não tiver um provedor
-selecionado e uma conta autorizada.
+AWS é o provedor ativo por padrão. Nenhum recurso externo é criado por apenas
+executar `terraform validate`; `terraform apply` exige credenciais AWS válidas,
+perfil selecionado e revisão explícita do plano.
 
 ## Fluxo de execução
 

@@ -13,7 +13,19 @@ variable "environment" {
 variable "region" {
   type        = string
   description = "Cloud region. Its valid values depend on the selected provider."
-  default     = "local"
+  default     = "us-east-1"
+}
+
+variable "aws_region" {
+  type        = string
+  description = "AWS region used for the dev environment."
+  default     = "us-east-1"
+}
+
+variable "aws_profile" {
+  type        = string
+  description = "Optional AWS CLI profile. Leave empty to use the default credential chain."
+  default     = ""
 }
 
 variable "postgres_instance_class" {

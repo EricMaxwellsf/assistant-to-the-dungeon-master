@@ -13,6 +13,8 @@ personagens, criaturas e lore.
 - Ollama: embeddings locais e geração de respostas
 - Docker Compose: ambiente de desenvolvimento
 - Kubernetes: implantação local e persistência
+- AWS: provedor cloud padrão
+- Terraform: provisionamento dos ambientes cloud
 
 ## Objetivo
 

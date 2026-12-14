@@ -1,6 +1,7 @@
 project                        = "assistant-to-the-dungeon-master"
 environment                    = "dev"
-region                         = "local"
+region                         = "us-east-1"
+aws_region                     = "us-east-1"
 postgres_instance_class        = "small"
 postgres_backup_retention_days = 7
 neo4j_data_volume_gib          = 20
