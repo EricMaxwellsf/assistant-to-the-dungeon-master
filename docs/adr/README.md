@@ -148,3 +148,32 @@ Consequências negativas:
 - GPU, storage e rede podem variar entre máquinas;
 - o ambiente não deve ser considerado equivalente a produção AWS;
 - a equipe precisará aprender operação, RBAC, PVC e restore localmente.
+
+## ADR 005: Demonstração híbrida para portfólio
+
+Status: Aceito.
+
+Contexto:
+
+O projeto precisa ser apresentável sem assumir custos recorrentes ou depender
+de infraestrutura pública no estágio inicial.
+
+Decisão:
+
+Seguir a opção D: demonstração híbrida.
+
+A entrega pública será composta por:
+
+- repositório documentado;
+- arquitetura C4;
+- vídeo ou GIF da execução local;
+- screenshots reais;
+- Docker Compose reproduzível;
+- Kubernetes local;
+- ADRs e Terraform;
+- instruções de execução.
+
+Nenhum demo público permanente será anunciado antes de existir uma implementação
+gratuita ou de baixo custo realmente validada.
+
+AWS continua como opção futura de produção.
