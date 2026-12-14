@@ -16,6 +16,7 @@ personagens, criaturas e lore.
 - AWS: opção cloud documentada
 - On-premises: proposta padrão para desenvolvimento e estudo
 - Terraform: provisionamento dos ambientes cloud
+- Kubernetes local: ambiente principal de desenvolvimento
 
 ## Objetivo
 

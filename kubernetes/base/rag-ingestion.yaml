@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-ingestion
+  namespace: atdm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rag-ingestion
+  template:
+    metadata:
+      labels:
+        app: rag-ingestion
+    spec:
+      containers:
+        - name: rag-ingestion
+          image: atdm/rag-ingestion:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8081
+              name: http
+          envFrom:
+            - configMapRef:
+                name: atdm-config
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rag-ingestion
+  namespace: atdm
+spec:
+  selector:
+    app: rag-ingestion
+  ports:
+    - name: http
+      port: 8081
+      targetPort: 8081

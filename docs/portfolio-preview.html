@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant to the Dungeon Master - Portfólio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --page: #0e0b14;
+      --surface: #17121f;
+      --surface-strong: #21182c;
+      --text: #f3ecdc;
+      --muted: #b9afc8;
+      --primary: #9d78d0;
+      --primary-strong: #bd9be8;
+      --gold: #c9a55a;
+      --border: #3a2f49;
+      --success: #78bda6;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, Segoe UI, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(14, 11, 20, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner,
+    main,
+    .footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 750;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      color: var(--gold);
+      background: var(--surface);
+    }
+
+    .header-links {
+      display: flex;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .header-links a {
+      text-decoration: none;
+    }
+
+    .header-links a:hover {
+      color: var(--text);
+    }
+
+    main {
+      padding: 72px 0 56px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.4rem, 7vw, 5.6rem);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-description {
+      max-width: 660px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+
+    .status-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .status-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .status-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .status-badge {
+      border: 1px solid rgba(120, 189, 166, 0.5);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--success);
+      background: rgba(120, 189, 166, 0.08);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .status-steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .status-step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-strong);
+    }
+
+    .status-step-index {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--page);
+      background: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .status-step strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .status-step span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    section {
+      scroll-margin-top: 88px;
+      margin-top: 72px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -0.035em;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .architecture-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .architecture-card {
+      min-height: 220px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--surface);
+    }
+
+    .architecture-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .architecture-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.58;
+      font-size: 0.92rem;
+    }
+
+    .card-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--primary-strong);
+      background: var(--surface-strong);
+      font-weight: 900;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(100px, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .pipeline-step {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+      background: var(--surface);
+    }
+
+    .pipeline-step:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      top: 50%;
+      right: -10px;
+      z-index: 2;
+      color: var(--gold);
+      transform: translateY(-50%);
+    }
+
+    .pipeline-step strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .pipeline-step span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    .demo-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .demo-tab {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .demo-tab.active {
+      border-color: var(--primary);
+      color: var(--text);
+      background: var(--surface-strong);
+    }
+
+    .demo-panel {
+      display: none;
+      min-height: 260px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      background: var(--surface);
+    }
+
+    .demo-panel.active {
+      display: block;
+    }
+
+    .demo-panel h3 {
+      margin-top: 0;
+    }
+
+    .demo-panel p,
+    .demo-panel li {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .decision-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--surface);
+    }
+
+    .decision-card.primary {
+      border-color: rgba(201, 165, 90, 0.7);
+    }
+
+    .decision-card h3 {
+      margin: 0 0 12px;
+    }
+
+    .decision-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 96px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 880px) {
+      .hero,
+      .architecture-grid,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pipeline-step:not(:last-child)::after {
+        content: none;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-inner,
+      main,
+      .footer-inner {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .header-links {
+        display: none;
+      }
+
+      main {
+        padding-top: 44px;
+      }
+
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="portfolio-header">
+    <div class="header-inner">
+      <div class="brand" id="portfolio-brand">
+        <span class="brand-mark" aria-hidden="true">DM</span>
+        <span>Assistant to the Dungeon Master</span>
+      </div>
+      <nav class="header-links" id="portfolio-navigation" aria-label="Navegação da apresentação">
+        <a href="#architecture">Arquitetura</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#demo">Demonstração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="portfolio-main">
+    <section class="hero" id="portfolio-hero" aria-labelledby="portfolio-title">
+      <div>
+        <p class="eyebrow">RAG local para RPG</p>
+        <h1 id="portfolio-title">Conhecimento com regras, contexto e fontes.</h1>
+        <p class="hero-description">
+          Um assistente on-premises que combina busca vetorial e grafo semântico,
+          processamento assíncrono de documentos e geração local com Ollama.
+        </p>
+      </div>
+
+      <aside class="status-card" id="portfolio-status" aria-label="Estado da demonstração híbrida">
+        <div class="status-card-header">
+          <span class="status-label">Modelo de apresentação</span>
+          <span class="status-badge">Opção D</span>
+        </div>
+        <div class="status-steps">
+          <div class="status-step">
+            <span class="status-step-index">1</span>
+            <div><strong>Arquitetura real</strong><span>Docker Compose e Kubernetes local</span></div>
+          </div>
+          <div class="status-step">
+            <span class="status-step-index">2</span>
+            <div><strong>Evidência técnica</strong><span>Vídeo, screenshots e logs</span></div>
+          </div>
+          <div class="status-step">
+            <span class="status-step-index">3</span>
+            <div><strong>Exposição pública</strong><span>README e repositório documentado</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="architecture" aria-labelledby="architecture-title">
+      <div class="section-heading">
+        <h2 id="architecture-title">Arquitetura completa</h2>
+        <p>Responsabilidades separadas para ingestão, recuperação, geração e operação local.</p>
+      </div>
+
+      <div class="architecture-grid" id="architecture-grid">
+        <article class="architecture-card" id="card-api-go">
+          <span class="card-icon" aria-hidden="true">GO</span>
+          <h3>API Go</h3>
+          <p>Valida a autorização, gera o contexto, consulta o grafo e monta a resposta com citações.</p>
+        </article>
+        <article class="architecture-card" id="card-worker-python">
+          <span class="card-icon" aria-hidden="true">PY</span>
+          <h3>Worker Python</h3>
+          <p>Extrai PDF e Markdown, executa OCR, normaliza texto, cria chunks e vincula entidades.</p>
+        </article>
+        <article class="architecture-card" id="card-neo4j">
+          <span class="card-icon" aria-hidden="true">N4J</span>
+          <h3>Neo4j</h3>
+          <p>Combina embeddings com relações entre regras, criaturas, regiões, campanhas e fontes.</p>
+        </article>
+        <article class="architecture-card" id="card-postgresql">
+          <span class="card-icon" aria-hidden="true">PG</span>
+          <h3>PostgreSQL</h3>
+          <p>Registra documentos, versões, jobs, usuários, campanhas e histórico transacional.</p>
+        </article>
+        <article class="architecture-card" id="card-redis">
+          <span class="card-icon" aria-hidden="true">RS</span>
+          <h3>Redis</h3>
+          <p>Desacopla o usuário da ingestão pesada por fila, lock e cache temporário.</p>
+        </article>
+        <article class="architecture-card" id="card-ollama">
+          <span class="card-icon" aria-hidden="true">OL</span>
+          <h3>Ollama</h3>
+          <p>Gera embeddings dos chunks e respostas locais sem depender de API externa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pipeline" aria-labelledby="pipeline-title">
+      <div class="section-heading">
+        <h2 id="pipeline-title">Pipeline de resposta</h2>
+        <p>A busca combina semântica, texto exato e relações antes da geração.</p>
+      </div>
+
+      <div class="pipeline" id="rag-pipeline">
+        <div class="pipeline-step"><strong>Pergunta</strong><span>entrada do usuário</span></div>
+        <div class="pipeline-step"><strong>Autorização</strong><span>campanha e spoiler</span></div>
+        <div class="pipeline-step"><strong>Embedding</strong><span>Ollama</span></div>
+        <div class="pipeline-step"><strong>Busca</strong><span>vetor e texto</span></div>
+        <div class="pipeline-step"><strong>Grafo</strong><span>Neo4j traversal</span></div>
+        <div class="pipeline-step"><strong>Contexto</strong><span>reranking</span></div>
+        <div class="pipeline-step"><strong>Resposta</strong><span>com citações</span></div>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="section-heading">
+        <h2 id="demo-title">Demonstração híbrida</h2>
+        <p>A experiência pública mostra a decisão; a evidência técnica prova que ela funciona localmente.</p>
+      </div>
+
+      <div class="demo-tabs" id="demo-tabs" role="tablist" aria-label="Estados da demonstração">
+        <button class="demo-tab active" id="tab-visibility" type="button" role="tab" aria-selected="true" aria-controls="panel-visibility">Visibilidade pública</button>
+        <button class="demo-tab" id="tab-evidence" type="button" role="tab" aria-selected="false" aria-controls="panel-evidence">Evidência local</button>
+        <button class="demo-tab" id="tab-future" type="button" role="tab" aria-selected="false" aria-controls="panel-future">Evolução futura</button>
+      </div>
+
+      <article class="demo-panel active" id="panel-visibility" role="tabpanel" aria-labelledby="tab-visibility">
+        <h3>Repositório e apresentação</h3>
+        <ul>
+          <li>Arquitetura C4 e ADRs.</li>
+          <li>README executivo para recrutadores.</li>
+          <li>Vídeo ou GIF da execução real.</li>
+          <li>Capturas de Neo4j, Docker Compose e respostas citadas.</li>
+        </ul>
+      </article>
+
+      <article class="demo-panel" id="panel-evidence" role="tabpanel" aria-labelledby="tab-evidence">
+        <h3>Execução on-premises</h3>
+        <ul>
+          <li>Ingestão real de documento público.</li>
+          <li>Persistência em Neo4j e PostgreSQL.</li>
+          <li>Busca vetorial combinada com relações.</li>
+          <li>Resposta com página, seção e fonte.</li>
+          <li>Docker Compose ou K3s funcionando localmente.</li>
+        </ul>
+      </article>
+
+      <article class="demo-panel" id="panel-future" role="tabpanel" aria-labelledby="tab-future">
+        <h3>AWS como opção futura</h3>
+        <ul>
+          <li>EKS para Kubernetes.</li>
+          <li>RDS PostgreSQL para metadados.</li>
+          <li>ElastiCache para Redis.</li>
+          <li>S3 para documentos originais.</li>
+          <li>Secrets Manager e observabilidade gerenciada.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="decisions" aria-labelledby="decisions-title">
+      <div class="section-heading">
+        <h2 id="decisions-title">Decisão atual</h2>
+        <p>O projeto não anuncia hospedagem gratuita permanente enquanto não houver uma demo publicada e validada.</p>
+      </div>
+
+      <div class="decision-grid" id="decision-grid">
+        <article class="decision-card primary" id="decision-local">
+          <h3>On-premises para desenvolvimento</h3>
+          <ul>
+            <li>Docker Compose primeiro.</li>
+            <li>K3s ou Kubernetes local depois.</li>
+            <li>Dados e modelos permanecem locais.</li>
+            <li>Sem custo de cloud no MVP.</li>
+          </ul>
+        </article>
+        <article class="decision-card" id="decision-cloud">
+          <h3>AWS como evolução</h3>
+          <ul>
+            <li>Não bloqueia o estudo inicial.</li>
+            <li>Arquitetura documentada separadamente.</li>
+            <li>Terraform preparado por ambiente.</li>
+            <li>Implementação posterior após o MVP.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="portfolio-footer">
+    <div class="footer-inner">
+      <span>Assistant to the Dungeon Master</span>
+      <span>Opção D - demonstração híbrida on-premises</span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll(".demo-tab"));
+    const panels = Array.from(document.querySelectorAll(".demo-panel"));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+        panels.forEach((panel) => panel.classList.remove("active"));
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.getElementById(tab.getAttribute("aria-controls")).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

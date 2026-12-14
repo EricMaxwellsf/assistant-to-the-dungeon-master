@@ -13,3 +13,4 @@ build/
 *.tfstate.*
 crash.log
 *.tfplan
+services/rag-api/rag-api
