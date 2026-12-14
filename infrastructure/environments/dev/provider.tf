@@ -2,22 +2,24 @@ terraform {
   required_version = ">= 1.9.0"
 
   required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 2.38"
+    }
+
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.0"
     }
   }
 }
 
-provider "aws" {
-  region  = var.aws_region
-  profile = var.aws_profile
+provider "kubernetes" {
+  config_path = var.kubeconfig_path
+}
 
-  default_tags {
-    tags = {
-      Project     = var.project
-      Environment = var.environment
-      ManagedBy   = "Terraform"
-    }
+provider "helm" {
+  kubernetes = {
+    config_path = var.kubeconfig_path
   }
 }

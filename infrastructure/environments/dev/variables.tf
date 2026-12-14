@@ -12,20 +12,14 @@ variable "environment" {
 
 variable "region" {
   type        = string
-  description = "Cloud region. Its valid values depend on the selected provider."
-  default     = "us-east-1"
+  description = "Local region label retained for interface consistency."
+  default     = "local"
 }
 
-variable "aws_region" {
+variable "kubeconfig_path" {
   type        = string
-  description = "AWS region used for the dev environment."
-  default     = "us-east-1"
-}
-
-variable "aws_profile" {
-  type        = string
-  description = "Optional AWS CLI profile. Leave empty to use the default credential chain."
-  default     = ""
+  description = "Path to the local Kubernetes kubeconfig."
+  default     = "~/.kube/config"
 }
 
 variable "postgres_instance_class" {

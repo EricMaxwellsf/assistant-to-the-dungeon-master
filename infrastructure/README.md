@@ -4,14 +4,15 @@ Este diretório contém o contrato arquitetural da infraestrutura.
 
 ## Estado atual
 
-AWS é o provedor cloud padrão. Os módulos continuam separados por responsabilidade,
-mas os ambientes estão preparados para configurar o provider AWS.
+O ambiente `dev` segue a proposta on-premises para desenvolvimento e estudo:
+K3s/Kubernetes local, Docker Compose, PostgreSQL, Neo4j, Redis, Ollama, storage
+local e MinIO.
 
-Os módulos ainda são contratos de interfaces e não criam todos os recursos AWS.
-A implementação concreta de cada contrato deve ser adicionada em
+AWS continua disponível como opção cloud para `staging` e `prod`. Os módulos
+seguem separados por responsabilidade e podem ser implementados em
 `infrastructure/providers/aws/`.
 
-Azure e GCP permanecem referências alternativas, não ambientes ativos.
+Azure e GCP permanecem referências alternativas.
 
 ## Estrutura
 
@@ -34,6 +35,7 @@ infrastructure/
 │   └── applications/
 └── providers/
     ├── aws/
+    ├── local/
     ├── azure/
     └── gcp/
 ```

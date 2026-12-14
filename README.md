@@ -13,7 +13,8 @@ personagens, criaturas e lore.
 - Ollama: embeddings locais e geração de respostas
 - Docker Compose: ambiente de desenvolvimento
 - Kubernetes: implantação local e persistência
-- AWS: provedor cloud padrão
+- AWS: opção cloud documentada
+- On-premises: proposta padrão para desenvolvimento e estudo
 - Terraform: provisionamento dos ambientes cloud
 
 ## Objetivo
@@ -26,6 +27,8 @@ campanha, sistema, edição, visibilidade de spoilers e contexto do usuário.
 - [Arquitetura C4](docs/c4-architecture.md)
 - [Ingestão e reindexação](docs/ingestion.md)
 - [Infraestrutura em Terraform](docs/cloud-infrastructure.md)
+- [AWS versus on-premises](docs/aws-vs-on-premises.md)
+- [Execução on-premises](docs/on-premises.md)
 - [Estrutura Terraform](infrastructure/README.md)
 - [Decisões arquiteturais](docs/adr/README.md)
 

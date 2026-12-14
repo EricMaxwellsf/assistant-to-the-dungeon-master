@@ -1,6 +1,7 @@
 # AWS implementation
 
-AWS é o provedor padrão da solução.
+AWS é a opção cloud futura da solução. On-premises é o padrão atual para
+desenvolvimento e estudo.
 
 ## Serviços AWS associados
 

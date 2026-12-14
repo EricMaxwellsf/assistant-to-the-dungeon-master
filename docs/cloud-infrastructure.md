@@ -1,12 +1,14 @@
-# Infraestrutura em cloud com Terraform
+# Infraestrutura em cloud e on-premises com Terraform
 
 ## Objetivo
 
-Padronizar o provisionamento da plataforma usando AWS como provedor padrão.
-Os módulos Terraform definem responsabilidades e contratos; a implementação
-AWS os concretiza em `infrastructure/providers/aws/`.
+Padronizar o provisionamento da plataforma em duas opções:
 
-Azure e GCP permanecem documentados como alternativas futuras.
+- AWS, para implantação em cloud;
+- on-premises, para desenvolvimento, estudo e execução local.
+
+Os módulos Terraform definem responsabilidades e contratos. O projeto implementará
+primeiro o modo local e manterá AWS como opção futura para `staging` e `prod`.
 
 ```mermaid
 flowchart TD

@@ -67,7 +67,7 @@ Consequências negativas:
 
 ## ADR 003: AWS como provider cloud padrão
 
-Status: Aceito.
+Status: Aceito como opção cloud futura.
 
 Contexto:
 
@@ -103,3 +103,48 @@ Consequências negativas:
 - IRSA, RDS, EKS, ElastiCache e ALB têm custos próprios;
 - credenciais e contas AWS são necessárias para executar plans reais;
 - testes locais não devem provisionar recursos AWS automaticamente.
+
+## ADR 004: On-premises para desenvolvimento e estudo
+
+Status: Aceito.
+
+Contexto:
+
+O projeto precisa ser criado, testado e estudado antes de assumir custos e
+operações de uma cloud. Os componentes principais já são executáveis com Docker
+e Kubernetes local.
+
+Decisão:
+
+Para desenvolvimento e estudo, usar:
+
+- Docker Compose como primeiro ambiente;
+- K3s ou Kubernetes local como ambiente Kubernetes;
+- PostgreSQL standalone;
+- Neo4j standalone;
+- Redis standalone;
+- Ollama com CPU ou GPU local;
+- Longhorn ou storage local;
+- MinIO ou filesystem privado;
+- Prometheus e Grafana locais;
+- Vault, Sealed Secrets ou Kubernetes Secrets;
+- Terraform com provider Kubernetes/Helm e backend local.
+
+AWS permanece documentada como a primeira opção de implantação cloud futura.
+
+Consequências positivas:
+
+- reduz custos durante o desenvolvimento;
+- permite aprender toda a solução sem conta cloud;
+- mantém os documentos e dados fora de serviços externos;
+- facilita debug de Docker, Kubernetes e pipelines;
+- permite validar Neo4j, Ollama e a ingestão em hardware real;
+- usa os mesmos Helm charts e interfaces da API.
+
+Consequências negativas:
+
+- backups, patches e alta disponibilidade são responsabilidade local;
+- hardware, energia e discos devem ser administrados;
+- GPU, storage e rede podem variar entre máquinas;
+- o ambiente não deve ser considerado equivalente a produção AWS;
+- a equipe precisará aprender operação, RBAC, PVC e restore localmente.
