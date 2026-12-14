@@ -35,3 +35,32 @@ Alternativas consideradas:
 - `Qdrant + PostgreSQL`: especializado em vetor, mas exige outro modelo para o grafo;
 - `SQLite-vec`: adequado para um único nó, não como banco central distribuído;
 - `Milvus`: mais escala que o necessário nesta fase.
+
+## ADR 002: Terraform como contrato de infraestrutura
+
+Status: Proposto.
+
+Contexto:
+
+A solução precisa ser reproduzível em desenvolvimento e em uma cloud, mas AWS,
+Azure e GCP ainda não foram escolhidos.
+
+Decisão:
+
+Usar Terraform com módulos agnósticos ao provedor e ambientes separados. Os
+módulos começam como contratos de interface. Cada cloud implementa o contrato
+depois em `infrastructure/providers/<cloud>`.
+
+Consequências positivas:
+
+- a arquitetura pode ser revisada antes da escolha do provedor;
+- staging e produção podem compartilhar o mesmo desenho;
+- o state fica separado por ambiente;
+- CI pode validar format, sintaxe e plano;
+- novos providers podem ser adicionados sem reorganizar a aplicação.
+
+Consequências negativas:
+
+- os módulos ainda não são provisionáveis;
+- um provider específico adiciona uma etapa de implementação;
+- recursos gerenciados diferem em licenciamento, HA e operação.

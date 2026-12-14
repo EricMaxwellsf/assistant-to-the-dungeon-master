@@ -8,3 +8,8 @@ __pycache__/
 venv/
 dist/
 build/
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfplan
