@@ -1,0 +1,57 @@
+[
+  {
+    "check": "C1",
+    "status": "PASS",
+    "evidence": "create_bucket {'raw-audio': 200, 'transcripts': 200, 'other': 200}"
+  },
+  {
+    "check": "C2",
+    "status": "PASS",
+    "evidence": "PUT 200, object exists=True"
+  },
+  {
+    "check": "C3",
+    "status": "PASS",
+    "evidence": "PUT with u1 URL on u2 -> 403, u2 exists=False"
+  },
+  {
+    "check": "C4",
+    "status": "PASS",
+    "evidence": "PUT 15 s after a 10 s URL -> 403, object exists=False"
+  },
+  {
+    "check": "C5",
+    "status": "PASS",
+    "evidence": "HEAD ContentLength=1048576"
+  },
+  {
+    "check": "C6",
+    "status": "PASS",
+    "evidence": "GET sha256 match=True"
+  },
+  {
+    "check": "C7",
+    "status": "PASS",
+    "evidence": "DELETE 204, DELETE again 204, HEAD 404"
+  },
+  {
+    "check": "C8",
+    "status": "PASS",
+    "evidence": "listed {'A/new': '2026-12-15T18:57:09+00:00', 'A/old': '2026-12-15T18:57:03+00:00'}; older than cutoff ['A/old']"
+  },
+  {
+    "check": "C9",
+    "status": "PASS",
+    "evidence": "{'outsider HEAD raw-audio/A/new': 403, 'outsider GET raw-audio/A/new': 403, 'api GET transcripts/s1/g1.json': 403, 'outsider PUT presigned raw-audio': 403}"
+  },
+  {
+    "check": "C10",
+    "status": "PASS",
+    "evidence": "PUT 200 in 45.3s, size=2147483648, GET 22.0s, sha256 match=True, peak working set=770 MiB"
+  },
+  {
+    "check": "C11",
+    "status": "INFO",
+    "evidence": "Content-Length in signed URL=True; 1 MiB with 1 MiB URL -> 200; 2 MiB with 1 MiB URL -> 403"
+  }
+]
